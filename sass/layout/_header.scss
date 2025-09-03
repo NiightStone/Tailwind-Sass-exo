@@ -1,0 +1,65 @@
+@use "../abstracts/variable" as v;
+@use "../abstracts/mixins" as m;
+
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: v.$clr-white; border-bottom: 1px solid v.$border;
+
+  .header__inner {
+    @include m.container;
+    display:flex; align-items:center; justify-content:space-between;
+    padding-block: .9rem;
+  }
+
+  .brand {
+    display:flex; align-items:center; gap:.6rem; color:v.$clr-black; text-decoration:none; font-weight:700;
+    .brand__dot { width: 34px; height: 34px; border-radius: 50%; background: #d9d9d9; display:inline-block; }
+    .brand__text { font-family: v.$font-serif; font-size: 28px; }
+  }
+
+  .nav {
+    display:flex; align-items:center; gap: 1.6rem;
+
+    a {
+      color: v.$clr-black; text-decoration:none; font-weight:600;
+      &:not(.btn){ opacity:.9; }
+      &:hover { opacity:1; }
+    }
+
+    &.is-open { display:flex; }
+  }
+
+  .btn { @include m.button-base; }
+  .btn--primary {
+    background: v.$clr-yellow; color: v.$clr-black;
+    &:hover { background: v.$clr-yellow-600; }
+  }
+  .btn--pill { @include m.pill; }
+
+  .nav-toggle {
+    display:none; width:44px; height:44px; background:transparent; border:0; position:relative; cursor:pointer;
+    span { position:absolute; left:10px; right:10px; height:2px; background: v.$clr-black; transition:.2s; }
+    span:nth-child(1){ top:12px; } span:nth-child(2){ top:21px; } span:nth-child(3){ top:30px; }
+    &.is-open span:nth-child(1){ transform: translateY(9px) rotate(45deg); }
+    &.is-open span:nth-child(2){ opacity:0; }
+    &.is-open span:nth-child(3){ transform: translateY(-9px) rotate(-45deg); }
+  }
+
+
+  /* Partie Responsive */
+
+  @include m.media(md) {
+    .nav {
+      position: absolute;
+      inset: 64px 0 auto 0;
+      background: v.$clr-white;
+      border-bottom: 1px solid v.$border;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem #{v.$container-pad};
+      a { padding: .6rem 0; width: 100%; }
+    }
+    .nav-toggle { display: block; }
+  }
+}

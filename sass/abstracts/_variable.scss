@@ -1,0 +1,29 @@
+// Couleurs  des captures
+$clr-white: #ffffff;
+$clr-black: #111111;
+$clr-text: #151515;
+$clr-muted: #3a3a3a;
+$clr-yellow: #f4d34f;     // bouton & bandeau
+$clr-yellow-600: #e8c22a;
+
+$bg-page: #ffffff;
+$border: #e9e9e9;
+
+// Typo
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+$fs-h1: clamp(36px, 5vw, 56px);
+$fs-h2: clamp(26px, 4vw, 40px);
+$fs-h3: clamp(20px, 3vw, 28px);
+
+// Layout
+$container-max: 1140px;
+$container-pad: 24px;
+$radius: 12px;
+$shadow: 0 10px 30px rgba(0,0,0,.15);
+
+// Breakpoints
+$bp-md: 900px;
+$bp-sm: 640px;
+$bp-lg: 992px;
